@@ -446,10 +446,6 @@ void setup() {
     int bootPins[4] = {PIN_CH1, PIN_CH2, PIN_CH3, PIN_CH4};
     for (int i = 0; i < 4; i++) calMid[i] = readAvg(bootPins[i]);
 
-    uint32_t held = 0;
-    while (!digitalRead(BOOT_PIN) && held < 3000) { delay(10); held += 10; }
-    if (held >= 3000) { runConfigMode(); return; }
-
     buildUID();
     buildFhssSeq();
 
@@ -465,6 +461,14 @@ void setup() {
 void loop() {
     static uint32_t lastTx    = 0;
     static uint32_t lastPrint = 0;
+    static uint32_t bootHeld  = 0;
+
+    if (!digitalRead(BOOT_PIN)) {
+        if (bootHeld == 0) bootHeld = millis();
+        if (millis() - bootHeld >= 3000) runConfigMode();
+    } else {
+        bootHeld = 0;
+    }
 
     readChannels();
     sendBle();
