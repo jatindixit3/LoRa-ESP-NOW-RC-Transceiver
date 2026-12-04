@@ -10,7 +10,7 @@
 #define LORA_RST    8
 #define LORA_IRQ    9
 
-#define SBUS_TX_PIN     10
+#define SBUS_TX_PIN     2
 #define SBUS_BAUD       100000
 #define SBUS_NUM_CH     16
 #define SBUS_FRAME_LEN  25
